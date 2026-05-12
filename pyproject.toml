@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "classificador-fiscal"
+version = "1.0.0"
+description = "Classificador de XMLs fiscais (NF-e e CT-e), conversor de comprovantes e removedor de senhas de PDF."
+requires-python = ">=3.10"
+dependencies = [
+    "Pillow>=10.0",
+    "pypdf>=4.0",
+]
+
+[project.scripts]
+classificador-fiscal = "classificador_fiscal.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
